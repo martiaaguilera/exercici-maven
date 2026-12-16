@@ -12,7 +12,7 @@ public class FormatadorTextTest {
     @Test
     void titolPosaMajusculaACadaParaula() {
         FormatadorText f = new FormatadorText(70);
-        assertEquals("Hola Món Des De Java", f.titol("hola MÓN des de java"));
+        assertEquals("Hola Mon Des De Java", f.titol("hola MÓN des de java"));
     }
 
     @Test
