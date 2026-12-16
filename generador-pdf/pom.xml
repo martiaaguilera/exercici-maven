@@ -2,10 +2,15 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-
+  <parent>
+    <groupId>edu.llibreries</groupId>
+    <artifactId>exercici-maven</artifactId>
+    <version>1.0-SNAPSHOT</version>
+  </parent>
+  
   <groupId>edu.llibreries</groupId>
   <artifactId>generador-pdf</artifactId>
-  <version>1.0-SNAPSHOT</version>
+
 
   <name>generador-pdf</name>
   <!-- FIXME change it to the project's website -->
@@ -29,31 +34,20 @@
     </dependencies>
   </dependencyManagement>
 
-  <dependencies>
+  <dependencies>      
     <dependency>
-      <groupId>org.junit.jupiter</groupId>
-      <artifactId>junit-jupiter-api</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <!-- Optionally: parameterized tests support -->
-    <dependency>
-      <groupId>org.junit.jupiter</groupId>
-      <artifactId>junit-jupiter-params</artifactId>
-      <scope>test</scope>
-    </dependency>
-	<dependency>
-		<groupId>org.apache.pdfbox</groupId>
-		<artifactId>pdfbox</artifactId>
-		<version>3.0.8</version>
-		<scope>compile</scope>
-	</dependency>
-		<!-- Source: https://mvnrepository.com/artifact/org.apache.commons/commons-text -->
-    <dependency>
-      <groupId>edu.llibreries</groupId>
-      <artifactId>formatador-text</artifactId>
-      <version>1.0-SNAPSHOT</version>
+      <groupId>org.apache.pdfbox</groupId>
+      <artifactId>pdfbox</artifactId>
+      <version>3.0.8</version>
       <scope>compile</scope>
     </dependency>
+      <!-- Source: https://mvnrepository.com/artifact/org.apache.commons/commons-text -->
+      <dependency>
+        <groupId>edu.llibreries</groupId>
+        <artifactId>formatador-text</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <scope>compile</scope>
+      </dependency>
   </dependencies>
 
 
@@ -137,8 +131,7 @@
 
       <!-- Copia el jar a la carpeta del projecte -->
 
-      <!--
-		<plugin>
+		<!--plugin>
 		  <artifactId>maven-antrun-plugin</artifactId>
 		  <version>3.1.0</version>
 		  <executions>
@@ -158,8 +151,8 @@
 			  </goals>
 			</execution>
 		  </executions>
-		</plugin>
-	-->
+		</plugin-->
+
     </plugins>
   
   
