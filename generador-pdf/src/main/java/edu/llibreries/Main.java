@@ -19,7 +19,7 @@ public class Main {
     private static final String FITXER_PER_DEFECTE = "sortida.pdf";
 
     private static final String TEXT_PER_DEFECTE =
-            "hola món des de java. Aquest document s'ha generat automàticament "
+            "bon dia des de java. Aquest document s'ha generat automàticament "
           + "fent servir llibreries externes: una per crear el PDF i una altra "
           + "per donar format al text. Si estàs llegint això, vol dir que has "
           + "aconseguit posar totes les dependències al classpath.";
