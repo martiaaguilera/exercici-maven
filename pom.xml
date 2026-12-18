@@ -65,6 +65,17 @@
     <pluginManagement>
 
       <plugins>
+	  <plugin>
+		  <groupId>org.apache.maven.plugins</groupId>
+		  <artifactId>maven-javadoc-plugin</artifactId>
+		  <version>3.12.0</version>
+		  <configuration>
+			<!-- No aturis la generació per avisos de format als comentaris -->
+			<doclint>none</doclint>
+			<doctitle>exercici-maven API</doctitle>
+			<windowtitle>exercici-maven API</windowtitle>
+		  </configuration>
+		</plugin>
 	  	<plugin>
 		  <groupId>org.codehaus.mojo</groupId>
 		  <artifactId>versions-maven-plugin</artifactId>

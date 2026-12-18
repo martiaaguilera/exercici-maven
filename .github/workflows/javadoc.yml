@@ -1,0 +1,51 @@
+name: Javadoc
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarrega el codi
+        uses: actions/checkout@v7
+
+      - name: Instal·la el JDK 17
+        uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: maven
+
+      - name: Genera el Javadoc
+        run: ./mvnw -B clean javadoc:aggregate
+
+      - name: Prepara Pages
+        uses: actions/configure-pages@v6
+
+      - name: Puja el Javadoc
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: target/reports/apidocs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.desplega.outputs.page_url }}
+    steps:
+      - name: Desplega a GitHub Pages
+        id: desplega
+        uses: actions/deploy-pages@v5
